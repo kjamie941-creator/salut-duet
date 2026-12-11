@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사랑의 기쁨 합주 악보</title>
+<meta name="description" content="크라이슬러 사랑의 기쁨 첫 주제 초보 바이올린과 기타 합주 연습">
+<style>
+/* VOICE: 조용하고 다정한 연습장. 보면대에 한 장만 올려 둔 느낌.
+   IDEA: 레슨 선생님이 연필로 계이름·손가락·활 방향을 적어 준 한 장짜리 악보.
+   PICTURE: 크게 그린 악보 자체. 지금 칠 음이 와인색으로 짚어짐.
+   COLOUR+TYPE: 흰 종이, 먹색, 바이올린 니스 와인 #8a2432 하나. Gowun Dodum + Noto Sans KR.
+   LAYOUT: 제목 → 재생 바(상단 고정) → 큰 악보 → 기타 칸 → 코드표 → 연습 순서. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#17181a);--paper:#fff;--ink:light-dark(#1b1b1d,#ecebe8);--mute:light-dark(#66646a,#a9a7ad);--acc:light-dark(#8a2432,#e58c98);--line:light-dark(#dedad3,#34353b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Gowun Dodum","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(20px,3.5vw,48px) max(4vw,14px);max-width:1100px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+</head>
+<body>
+
+<style>
+header h1{font-size:clamp(34px,7vw,52px);margin-top:14px}
+.meta{color:var(--mute);font-size:14px;margin-top:8px}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:15px}
+.key span b{color:var(--acc);font-size:18px;margin-right:4px}
+</style>
+<header class="band">
+<nav aria-label="곡 선택" style="display:flex;gap:8px 16px;flex-wrap:wrap;font-size:15px;margin-bottom:12px"><a href="./index.html" style="color:inherit">사랑의 인사</a><a href="./liebesfreud.html" style="color:inherit">사랑의 기쁨</a><a href="./cinema.html" style="color:inherit">시네마 천국</a></nav>
+  <h1>사랑의 기쁨</h1>
+  <div class="meta">F. 크라이슬러 · 첫 주제 16마디 쉬운 편곡 · C장조 · 3/4 · ♩=100</div>
+  <div class="key">
+    <span><b>⊓</b>내림활 (활 아래 끝 쪽부터)</span>
+    <span><b>V</b>올림활</span>
+    <span><b>0</b>개방현 · <b>1~3</b> 손가락</span>
+    <span><b>3↑</b> 3번을 반음 위로</span>
+    <span><b>p i m</b> 기타 오른손 엄지·검지·중지 (a: 약지)</span>
+  </div>
+</header>
+
+<style>
+.bar-top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-block:1px solid var(--line)}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;max-width:1100px;margin:0 auto;padding:8px max(4vw,14px)}
+.play{font:inherit;font-weight:700;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:#8a2432;color:#fff;cursor:pointer}
+.play:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label.tg{display:flex;gap:6px;align-items:center;font-size:14px;min-height:44px;cursor:pointer;white-space:nowrap}
+label.tg input{width:20px;height:20px;accent-color:#8a2432}
+select{font:inherit;font-size:16px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px}
+input.vol{flex:none;width:110px!important;height:24px!important;accent-color:#8a2432}
+output{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;width:3.2em}
+.pos{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+<div class="bar-top"><div class="ctl">
+  <button class="play" id="play" type="button">▶ 합주 재생</button>
+  <label class="tg"><input type="checkbox" id="vn" checked> 바이올린 <input type="range" class="vol" id="vv" min="0" max="200" value="80" aria-label="바이올린 소리 크기"><output id="vvo">80%</output></label>
+  <label class="tg"><input type="checkbox" id="gt" checked> 기타 <input type="range" class="vol" id="gv" min="0" max="200" value="130" aria-label="기타 소리 크기"><output id="gvo">130%</output></label>
+  <label class="tg">빠르기 <select id="sp"><option value="40">느리게 ♩=40</option><option value="55">연습 ♩=55</option><option value="66">조금 느리게 ♩=66</option><option value="76">연습 ♩=76</option><option value="88">조금 느리게 ♩=88</option><option value="100" selected>기본 ♩=100</option><option value="112">더 빠르게 ♩=112</option><option value="126">매우 빠르게 ♩=126</option></select></label>
+  <label class="tg">바이올린 소리 <select id="tone"><option value="real">실제 바이올린 (고음질)</option><option value="plain">떨림 없는 소리</option></select></label>
+  <span class="pos" id="pos"></span><span id="sample-status" class="pos" role="status"></span>
+</div></div>
+
+<style>
+.part{font-size:13px;font-weight:700;color:var(--acc);margin:0 0 10px}
+.paper{background:var(--paper);color:#1b1b1d;border-radius:12px;padding:10px 4px 4px;box-shadow:0 1px 0 var(--line),0 10px 28px -18px #0007}
+.paper svg .abcjs-chord{fill:#8a2432;font-weight:700}
+.paper svg .abcjs-annotation{fill:#5e5a62}
+.paper svg .abcjs-decoration{fill:#8a2432}
+.paper svg .now,.paper svg .now path,.paper svg .now text{fill:#d4213b!important}
+.shows{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:6px}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0;max-width:70ch}
+</style>
+<section class="band">
+  <div class="part">클래식 기타 — 아르페지오 반주 (위: 오선보 · 아래: TAB)</div>
+  <div class="paper"><div id="gscore"></div></div>
+  <p class="note">3박자 왈츠 반주. 엄지 p → 검지 i → 중지 m 순으로 한 박씩 연주하세요. TAB은 줄과 프렛 번호입니다.</p>
+</section>
+
+<section class="band">
+  <div class="part">바이올린 — 음표 아래 첫 줄 음이름, 둘째 줄 손가락 번호</div>
+  <div class="paper"><div id="score"></div></div>
+  <div class="shows">
+    <label class="tg"><input type="checkbox" id="o-name" checked> 음이름</label>
+    <label class="tg"><input type="checkbox" id="o-fing" checked> 손가락 번호</label>
+    <label class="tg"><input type="checkbox" id="o-bow" checked> 활 방향</label>
+  </div>
+  <p class="note">초보자용으로 높은 음은 옥타브를 낮추고 겹음은 단선율로 바꿨습니다. 쉼표는 소리 없이 세세요.</p>
+</section>
+
+<style>
+h2{font-size:clamp(26px,4vw,34px);margin-bottom:6px}
+.dia{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;margin-top:14px}
+.dia figure{margin:0;text-align:center}
+.dia svg{width:100%;max-width:110px;height:auto}
+.dia figcaption{font-size:20px;color:var(--acc);font-weight:700;line-height:1.2}
+.dia small{display:block;font-size:12px;color:var(--mute);font-weight:400}
+ol{padding-left:1.2em;max-width:68ch}ol li{margin:8px 0}
+</style>
+<section class="band">
+  <h2>기타 왼손 모양 5개</h2>
+  <div class="meta">반주에서 잡는 코드 모양이에요. 세로선 왼쪽이 6번 줄(굵은 줄). 동그라미 숫자는 손가락, ○ 개방현, × 치지 않는 줄.</div>
+  <div class="dia" id="dia"></div>
+</section>
+
+<section class="band">
+  <h2>이렇게 연습해 보세요</h2>
+  <ol>
+    <li>각자 따로: 바이올린은 <b>기타 소리만 켜고</b>, 기타는 <b>바이올린 소리만 켜고</b> ♩=40으로 따라 쳐요.</li>
+    <li>한 줄(4마디)씩 맞춰요. 1–4마디 → 5–8마디 → 9–12마디 → 13–16마디.</li>
+    <li>둘이 같이 칠 땐 기타가 “하나, 둘, 셋” 소리 내어 세고, 바이올린은 다음 첫 박에 들어가요.</li>
+    <li>빠르기는 느리게 → 연습 → 기본(♩=100) 순서로 올려요. 틀려도 멈추지 말고 박자만 지키기.</li><li>긴 음은 활을 같은 속도·같은 힘으로 곧게. 기타는 바이올린이 긴 음을 낼 때 소리가 묻히지 않게 살살.</li>
+  </ol>
+  <p class="note">첫 주제 16마디 연습용 편곡. 도입 못갖춘마디 생략, 겹음·높은 음 단순화 및 기타 화성 재구성. 참고: Fritz Kreisler, Liebesfreud, Paul De Bra의 CC BY 편곡 <a href="https://s9.imslp.org/files/imglnks/usimg/9/92/IMSLP705540-PMLP245136-Liebesfreud-score.pdf">악보</a>. 지역별 저작권 보호기간이 다를 수 있습니다.</p>
+<p class="note">악기 음원: <a href="https://github.com/nbrosowsky/tonejs-instruments/blob/master/sample-source-info.txt">ToneJS Instruments / VSO2</a> · CC BY 3.0. 음정 및 길이를 조정하여 재생합니다.</p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/abcjs@6.4.4/dist/abcjs-basic-min.js"></script>
+<script>
+{
+const n=(a,d,c,f,nm,m,x)=>[a,d,c,f,nm,m,x];
+const BARS=[[["c3/2",1.5,"C","A2↓","도",72],["e/",0.5,"","E0","미",76],["g",1,"","E2↓","솔",79]],[["z",1,"C7","","",null],["f",1,"","E1↓","파",77],["e",1,"","E0","미",76]],[["d/",0.5,"Dm","A3","레",74],["^c/",0.5,"","A2","도♯",73],["d/",0.5,"","A3","레",74],["f/",0.5,"","E1↓","파",77],["a",1,"","E3","라",81]],[["z",1,"G7","","",null],["c/",0.5,"","A2↓","도",72],["B/",0.5,"","A1","시",71],["c",1,"","A2↓","도",72]],[["A/",0.5,"F","A0","라",69],["^G/",0.5,"","D3↑","솔♯",68],["A",1,"","A0","라",69],["f/",0.5,"","E1↓","파",77],["e/",0.5,"","E0","미",76]],[["f",1,"G7","E1↓","파",77],["B/",0.5,"","A1","시",71],["^A/",0.5,"","A1↓","라♯",70],["B",1,"","A1","시",71]],[["g/",0.5,"C","E2↓","솔",79],["^f/",0.5,"","E1","파♯",78],["g",1,"","E2↓","솔",79],["e/",0.5,"","E0","미",76],["e/",0.5,"","E0","미",76]],[["e",1,"G7","E0","미",76],["G/",0.5,"","D3","솔",67],["^F/",0.5,"","D2","파♯",66],["G",1,"","D3","솔",67]],[["c3/2",1.5,"C","A2↓","도",72],["e/",0.5,"","E0","미",76],["g",1,"","E2↓","솔",79]],[["z",1,"C7","","",null],["f",1,"","E1↓","파",77],["e",1,"","E0","미",76]],[["d/",0.5,"Dm","A3","레",74],["^c/",0.5,"","A2","도♯",73],["d/",0.5,"","A3","레",74],["f/",0.5,"","E1↓","파",77],["a",1,"","E3","라",81]],[["z",1,"G7","","",null],["c/",0.5,"","A2↓","도",72],["B/",0.5,"","A1","시",71],["c",1,"","A2↓","도",72]],[["A/",0.5,"F","A0","라",69],["^G/",0.5,"","D3↑","솔♯",68],["A",1,"","A0","라",69],["f/",0.5,"","E1↓","파",77],["e/",0.5,"","E0","미",76]],[["f",1,"G7","E1↓","파",77],["B/",0.5,"","A1","시",71],["A/",0.5,"","A0","라",69],["B",1,"","A1","시",71]],[["c3",3,"C","A2↓","도",72]],[["c",1,"C","A2↓","도",72],["z",1,"","","",null],["G",1,"","D3","솔",67]]];
+const CHORDS=["C","C7","Dm","G7","F","G7","C","G7","C","C7","Dm","G7","F","G7","C","C"];
+
+const P={C:["C","G","c"],C7:["C","_B","e"],Dm:["D","A","d"],G7:["G,","G","B"],F:["F","A","c"]};
+const MIDI=t=>{const m=t.match(/^([_^]?)([A-Ga-g])(,*)/);const st={C:0,D:2,E:4,F:5,G:7,A:9,B:11};return 60+st[m[2].toUpperCase()]+(m[2]>='a'?12:0)-12*m[3].length+(m[1]==='^'?1:m[1]==='_'?-1:0)};
+const gnotes=[],gBars=[];
+CHORDS.forEach((ch,bi)=>{gBars.push(P[ch].map((x,i)=> (i===0?'"'+ch+'"':'')+'"_'+['p','i','m'][i]+'"'+x+' ').join(''));P[ch].forEach((x,i)=>gnotes.push({t:bi*3+i,m:MIDI(x)-12,d:i===0?2:1}))});
+const $=id=>document.getElementById(id);
+const notes=[];let TOTAL=0;{let t=0,bow=0;BARS.forEach(b=>b.forEach(x=>{const tie=x[6]==='tie';notes.push({t,d:x[1],m:x[5],tie,bow:tie||x[5]===null?null:(bow++%2?'V':'D')});t+=x[1]}));TOTAL=t}
+function abc(){
+  const sn=$('o-name').checked,sf=$('o-fing').checked,sb=$('o-bow').checked;let i=0;
+  const body=BARS.map((b,bi)=>b.map(x=>{const o=notes[i++];let s='';
+    if(x[2])s+=`"${x[2]}"`;if(sn&&x[4])s+=`"_${x[4]}"`;if(sf&&x[3])s+=`"_${x[3]}"`;
+    if(sb&&o.bow)s+=o.bow==='D'?'!downbow!':'!upbow!';return s+x[0]+' '}).join('')+((bi+1)%4?'| ':'|\n')).join('').replace(/\|\n$/,'|]');
+  return `X:1\nM:3/4\nL:1/4\nK:C\n%%annotationfont Helvetica 11\n%%gchordfont Helvetica 14 bold\n${body}`;
+}
+
+document.addEventListener('score-pdf-render',event=>{
+  const d=event.detail;
+  if(!d||!window.ABCJS||!['#score','#gscore'].includes(d.part))return;
+  const o={add_classes:true,staffwidth:840,scale:1,oneSvgPerLine:true,paddingtop:8,paddingbottom:10,paddingleft:8,paddingright:8};
+  if(d.part==='#score')ABCJS.renderAbc(d.target,abc(),o);
+  else{
+    const gtxt=gBars.map((b,i)=>b+(i===gBars.length-1?'|]':(i+1)%4?'| ':'|\n')).join('');
+    ABCJS.renderAbc(d.target,'X:2\nM:3/4\nL:1/4\nK:C\n%%annotationfont Helvetica 11\n%%gchordfont Helvetica 14 bold\n'+gtxt,{...o,tablature:[{instrument:'guitar',label:''}]});
+  }
+  d.rendered=true;
+});
+
+let vEls=[],gEls=[];
+function render(){
+  if(!window.ABCJS){$('score').textContent='악보를 불러오지 못했어요. 새로고침해 주세요.';return}
+  const narrow=innerWidth<640,o={responsive:'resize',add_classes:true,staffwidth:narrow?360:720,scale:narrow?1:1.15,
+    wrap:{minSpacing:1.5,maxSpacing:2.8,preferredMeasuresPerLine:narrow?2:4},paddingtop:8,paddingbottom:10,paddingleft:4,paddingright:4};
+  ABCJS.renderAbc('score',abc(),o);
+  const per=narrow?2:4,gtxt=gBars.map((b,i)=>b+(i===gBars.length-1?'|]':(i+1)%per?'| ':'|\n')).join('');
+  ABCJS.renderAbc('gscore',`X:2\nM:3/4\nL:1/4\nK:C\n%%annotationfont Helvetica 11\n%%gchordfont Helvetica 14 bold\n${gtxt}`,{responsive:'resize',add_classes:true,staffwidth:narrow?360:720,scale:narrow?1:1.15,paddingtop:8,paddingbottom:10,paddingleft:4,paddingright:4,tablature:[{instrument:'guitar',label:''}]});
+  vEls=[...document.querySelectorAll('#score .abcjs-note,#score .abcjs-rest')];
+  const gm=new Map();document.querySelectorAll('#gscore .abcjs-note').forEach(e=>{const c=e.getAttribute('class'),k=(c.match(/abcjs-mm(\d+)/)||[])[1]+'-'+(c.match(/abcjs-n(\d+)/)||[])[1];if(!gm.has(k))gm.set(k,[]);gm.get(k).push(e)});gEls=[...gm.values()];
+}
+['o-name','o-fing','o-bow'].forEach(k=>$(k).addEventListener('change',render));
+let lastN=innerWidth<640;addEventListener('resize',()=>{const v=innerWidth<640;if(v!==lastN){lastN=v;render()}});
+render();
+
+const SH={C:["x32010","x32-1-"],C7:["x32310","x3241-"],Dm:["xx0231","xx-231"],G7:["320001","32---1"],F:["xx3211","xx3211","작은 폼"]};
+function svgChord(fr,fi){
+  const x0=16,dx=13.6,y0=24,dy=20;let s=`<svg viewBox="0 0 100 112" role="img"><g stroke="currentColor" stroke-width="1.2"><line x1="${x0}" y1="${y0}" x2="${x0+5*dx}" y2="${y0}" stroke-width="4"/>`;
+  for(let f=1;f<=4;f++)s+=`<line x1="${x0}" y1="${y0+f*dy}" x2="${x0+5*dx}" y2="${y0+f*dy}"/>`;
+  for(let i=0;i<6;i++)s+=`<line x1="${x0+i*dx}" y1="${y0}" x2="${x0+i*dx}" y2="${y0+4*dy}"/>`;s+='</g>';
+  const ones=[...fr].map((c,i)=>c==='1'&&fi[i]==='1'?i:-1).filter(i=>i>=0),bar=ones.length>=3;
+  if(bar)s+=`<rect x="${x0+ones[0]*dx-6}" y="${y0+dy/2-6}" width="${(ones.at(-1)-ones[0])*dx+12}" height="12" rx="6" fill="#8a2432"/>`;
+  [...fr].forEach((c,i)=>{const x=x0+i*dx;
+    if(c==='x')s+=`<text x="${x}" y="${y0-8}" text-anchor="middle" font-size="12" fill="currentColor">×</text>`;
+    else if(c==='0')s+=`<circle cx="${x}" cy="${y0-12}" r="4" fill="none" stroke="currentColor" stroke-width="1.3"/>`;
+    else{const y=y0+(+c-.5)*dy;if(!(bar&&c==='1'))s+=`<circle cx="${x}" cy="${y}" r="6.5" fill="#8a2432"/>`;
+      s+=`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">${fi[i]}</text>`}});
+  return s+'</svg>';
+}
+$('dia').innerHTML=Object.entries(SH).map(([c,v])=>`<figure>${svgChord(v[0],v[1])}<figcaption>${c}${v[2]?`<small>${v[2]}</small>`:''}</figcaption></figure>`).join('');
+
+// ---- 재생 ----
+const VS={G3:55,A3:57,C4:60,E4:64,G4:67,A4:69,C5:72,E5:76,G5:79,A5:81},GS={E2:40,G2:43,A2:45,C3:48,D3:50,E3:52,G3:55,A3:57,C4:60,E4:64,G4:67};
+const hz=m=>440*2**((m-69)/12);
+let ctx=null,out=null,vbus=null,gbus=null,srcs=[],bank=null,loading=null,playing=false,raf=0,verb=null;
+function loadBank(){
+  if(loading)return loading;
+  const decode=async(url)=>{const response=await fetch(url);if(!response.ok)throw Error('sample '+response.status);return ctx.decodeAudioData(await response.arrayBuffer())};
+  const get=async(p,map)=>{
+    const results=await Promise.allSettled(Object.entries(map).map(async([k,m])=>{
+      let buf;
+      if(p==='v'){
+        try{buf=await decode('https://cdn.jsdelivr.net/npm/tonejs-instrument-violin-wav@1.1.0/'+k+'.wav')}
+        catch(e){buf=await decode('https://cdn.jsdelivr.net/npm/tonejs-instrument-violin-mp3@1.1.1/'+k+'.mp3')}
+      }else buf=await decode('https://cdn.jsdelivr.net/npm/tonejs-instrument-guitar-acoustic-mp3@1.1.2/'+k+'.mp3');
+      return {m,buf};
+    }));
+    return results.filter(x=>x.status==='fulfilled').map(x=>x.value);
+  };
+  loading=Promise.all([bank?.v?.length?bank.v:get('v',VS),bank?.g?.length?bank.g:get('g',GS)]).then(([v,g])=>{bank={v,g};loading=null;return bank},()=>{loading=null;return bank});
+  return loading;
+}
+function hall(){const len=Math.floor(ctx.sampleRate*2.2),b=ctx.createBuffer(2,len,ctx.sampleRate);
+  for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}return b}
+function buses(){
+  out=ctx.createGain();out.gain.value=.8;const comp=ctx.createDynamicsCompressor();comp.threshold.value=-9;comp.ratio.value=3;comp.knee.value=18;out.connect(comp).connect(ctx.destination);if(!verb)verb=hall();
+  const cv=ctx.createConvolver();cv.buffer=verb;const wet=ctx.createGain();wet.gain.value=.32;cv.connect(wet).connect(out);
+  vbus=ctx.createGain();vbus.gain.value=vvol();const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=7800;lp.Q.value=.5;
+  const pk=ctx.createBiquadFilter();pk.type='peaking';pk.frequency.value=3100;pk.gain.value=-2;pk.Q.value=.85;
+  vbus.connect(lp).connect(pk);pk.connect(out);const vs=ctx.createGain();vs.gain.value=.65;pk.connect(vs).connect(cv);
+  gbus=ctx.createGain();gbus.gain.value=1.5*gvol();const glp=ctx.createBiquadFilter();glp.type='lowpass';glp.frequency.value=4200;glp.Q.value=.55;const body=ctx.createBiquadFilter();body.type='peaking';body.frequency.value=260;body.Q.value=.85;body.gain.value=2.5;gbus.connect(glp).connect(body).connect(out);const gs=ctx.createGain();gs.gain.value=.8;body.connect(gs).connect(cv);
+}
+const vvol=()=>+$('vv').value/100,gvol=()=>+$('gv').value/100;
+function volUI(){$('vvo').textContent=$('vv').value+'%';$('gvo').textContent=$('gv').value+'%';
+  if(ctx&&vbus)vbus.gain.setTargetAtTime(vvol(),ctx.currentTime,.05);if(ctx&&gbus)gbus.gain.setTargetAtTime(1.5*gvol(),ctx.currentTime,.05);
+  try{localStorage.setItem('joy-vol-v1',JSON.stringify([$('vv').value,$('gv').value]))}catch(e){}}
+try{const v=JSON.parse(localStorage.getItem('salut-vol-v2')||'null');if(v){$('vv').value=v[0];$('gv').value=v[1]}}catch(e){}
+$('vv').addEventListener('input',volUI);$('gv').addEventListener('input',volUI);volUI();
+const near=(l,m)=>l.reduce((a,b)=>Math.abs(b.m-m)<Math.abs(a.m-m)?b:a);
+function env(g,t,end,vol,att,rel){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.setValueAtTime(vol,Math.max(t+att,end-rel));g.gain.linearRampToValueAtTime(0,end)}
+function samp(bus,l,t,m,vol,dur,att,rel){const s=near(l,m),src=ctx.createBufferSource(),g=ctx.createGain();
+  src.buffer=s.buf;src.playbackRate.value=2**((m-s.m)/12);env(g,t,t+dur,vol,att,rel);src.connect(g).connect(bus);src.start(t);src.stop(t+dur+.02);srcs.push(src)}
+function bowed(t,m,dur,i){
+  const s=near(bank.v,m),src=ctx.createBufferSource(),g=ctx.createGain();
+  const rate=2**((m-s.m)/12),length=Math.min(dur+.09,s.buf.duration/rate-.015);
+  if(length<=.03){plain(t,m,dur);return}
+  src.buffer=s.buf;src.playbackRate.value=rate;
+  const att=Math.min(.065,dur*.12,length*.2),rel=Math.min(.13,dur*.23,length*.3);
+  const volume=.69*(1+.055*Math.sin(i*.81));
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(volume,t+att);
+  g.gain.linearRampToValueAtTime(volume*.94,Math.max(t+att,t+length-rel));
+  g.gain.linearRampToValueAtTime(0,t+length);
+  src.connect(g).connect(vbus);src.start(t);src.stop(t+length+.005);srcs.push(src);
+}
+function plain(t,m,dur){const o=ctx.createOscillator(),o2=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain(),g2=ctx.createGain();
+  o.type='sawtooth';o2.type='triangle';o.frequency.value=o2.frequency.value=hz(m);g2.gain.value=.23;f.type='lowpass';f.frequency.value=1250;f.Q.value=.4;
+  env(g,t,t+dur,.16,Math.min(.16,dur*.3),Math.min(.28,dur*.4));o.connect(g2).connect(f);o2.connect(f);f.connect(g).connect(vbus);o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05);srcs.push(o,o2)}
+function pluck(t,m,a,dur){const f=hz(m);[1,.38,.17,.08,.035].forEach((amp,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f*(i+1);const peak=Math.max(.001,a*amp),decay=Math.min(dur,.95/(1+i*.55));g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+.012);g.gain.exponentialRampToValueAtTime(Math.max(.0002,peak*.18),t+Math.max(.025,decay));g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(gbus);o.start(t);o.stop(t+dur+.05);srcs.push(o)})}
+function tick(t,hi){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=hi?1760:1320;
+  g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.08);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.1);srcs.push(o)}
+function clearMarks(){[...vEls,...gEls.flat()].forEach(e=>e.classList.remove('now'))}
+function stop(){
+  if(ctx&&out){const o=out;o.gain.setTargetAtTime(0,ctx.currentTime,.04);setTimeout(()=>{try{o.disconnect()}catch(e){}},400)}
+  for(const s of srcs){try{s.stop(ctx.currentTime+.2)}catch(e){}}
+  srcs=[];out=null;playing=false;cancelAnimationFrame(raf);clearMarks();$('play').textContent='▶ 합주 재생';$('pos').textContent='';
+}
+async function play(){
+  stop();const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC){$('pos').textContent='이 브라우저는 소리 재생을 지원하지 않아요.';return}
+  if(!ctx)ctx=new AC();try{await ctx.resume()}catch(e){}
+  playing=true;$('play').textContent='■ 멈춤';
+  if(!bank||!bank.v.length||!bank.g.length){$('pos').textContent='실제 악기 음원 불러오는 중…';await loadBank();if(!playing)return}
+  buses();
+  const spb=60/+$('sp').value,t0=ctx.currentTime+.15,start=t0+3*spb,real=$('tone').value==='real'&&bank?.v?.length;
+  $('sample-status').textContent=$('vn').checked&&$('tone').value==='real'?(real?'실제 바이올린 음원':'녹음 음원 로딩 실패 · 대체음'):'';
+  for(let i=0;i<3;i++)tick(t0+i*spb,i===0);
+  if($('vn').checked)notes.forEach((x,i)=>{if(x.tie||x.m===null)return;let d=x.d;for(let j=i+1;j<notes.length&&notes[j].tie;j++)d+=notes[j].d;
+    const t=start+x.t*spb,len=d*spb;real?bowed(t,x.m,len,i):plain(t,x.m,len+.12)});
+  if($('gt').checked)gnotes.forEach(g=>{const t=start+g.t*spb,len=g.end?spb*4.8:spb*(g.d+1.45),vol=g.end?.64:([.86,.68,.77,.65][Math.round(g.t)%4]);
+    bank?.g?.length?samp(gbus,bank.g,t,g.m,vol,len,.012,.42):pluck(t,g.m,vol*.24,len)});
+  const endT=start+TOTAL*spb+.8;
+  const loop=()=>{if(!playing||!ctx)return;const now=ctx.currentTime;clearMarks();
+    if(now<start)$('pos').textContent='준비… '+(1+Math.floor(Math.max(0,now-t0)/spb));
+    else if(now<endT){const beat=(now-start)/spb;let k=0;for(let i=0;i<notes.length;i++)if(notes[i].t<=beat)k=i;vEls[k]&&vEls[k].classList.add('now');
+      let gk=0;const gs=gnotes.filter(x=>!x.end||x===gnotes.find(y=>y.end));gs.forEach((x,i)=>{if(x.t<=beat)gk=i});gEls[gk]&&gEls[gk].forEach(e=>e.classList.add('now'));
+      $('pos').textContent=`${Math.min(16,Math.floor(beat/3)+1)} / 16마디`}
+    else{stop();return}
+    raf=requestAnimationFrame(loop)};
+  loop();
+}
+$('play').addEventListener('click',()=>playing?stop():play());
+}
+</script>
+<script src="./score-pdf.js"></script>
+</body>
+</html>
