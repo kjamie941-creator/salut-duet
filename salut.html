@@ -158,6 +158,19 @@ function abc(){
     if(sb&&o.bow)s+=o.bow==='D'?'!downbow!':'!upbow!';return s+x[0]+' '}).join('')+((bi+1)%4?'| ':'|\n')).join('').replace(/\|\n$/,'|]');
   return `X:1\nM:4/4\nL:1/4\nK:C\n%%annotationfont Helvetica 11\n%%gchordfont Helvetica 14 bold\n${body}`;
 }
+
+document.addEventListener('score-pdf-render',event=>{
+  const d=event.detail;
+  if(!d||!window.ABCJS||!['#score','#gscore'].includes(d.part))return;
+  const o={add_classes:true,staffwidth:840,scale:1,oneSvgPerLine:true,paddingtop:8,paddingbottom:10,paddingleft:8,paddingright:8};
+  if(d.part==='#score')ABCJS.renderAbc(d.target,abc(),o);
+  else{
+    const gtxt=gBars.map((b,i)=>b+(i===gBars.length-1?'|]':(i+1)%4?'| ':'|\n')).join('');
+    ABCJS.renderAbc(d.target,'X:2\nM:4/4\nL:1/4\nK:C\n%%annotationfont Helvetica 11\n%%gchordfont Helvetica 14 bold\n'+gtxt,{...o,tablature:[{instrument:'guitar',label:''}]});
+  }
+  d.rendered=true;
+});
+
 let vEls=[],gEls=[];
 function render(){
   if(!window.ABCJS){$('score').textContent='악보를 불러오지 못했어요. 새로고침해 주세요.';return}
