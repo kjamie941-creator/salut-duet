@@ -29,7 +29,16 @@ function next(t){p=page();results.push(p);label(p.x,title(),M+50,56);label(p.x,t
 const imported=document.getElementById('ghost-section');
 const sections=imported&&!imported.hidden?[['불러온 악보','#ghost-score']]:[['바이올린','#score'],['기타 · 오선보 / TAB','#gscore']];
 for(const [name,sel] of sections){
-const svgs=[...document.querySelectorAll(sel+' svg')].filter(s=>!s.parentElement.closest('svg'));
+const host=document.createElement('div');
+host.style.cssText='position:fixed;left:-10000px;top:0;width:1000px;background:white;color:#111;pointer-events:none';
+document.body.append(host);
+let svgs;
+try{
+const detail={part:sel,target:host,rendered:false};
+document.dispatchEvent(new CustomEvent('score-pdf-render',{detail}));
+svgs=[...(detail.rendered?host.querySelectorAll('svg'):document.querySelectorAll(sel+' svg'))].filter(s=>!s.parentElement.closest('svg'));
+}finally{host.remove();}
+
 if(!svgs.length)throw Error('현재 표시된 악보가 없습니다.');
 next(name);
 for(const svg of svgs){
