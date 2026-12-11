@@ -58,8 +58,8 @@ output{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;width:
   <label class="tg"><input type="checkbox" id="vn" checked> 바이올린 <input type="range" class="vol" id="vv" min="0" max="200" value="80" aria-label="바이올린 소리 크기"><output id="vvo">80%</output></label>
   <label class="tg"><input type="checkbox" id="gt" checked> 기타 <input type="range" class="vol" id="gv" min="0" max="200" value="130" aria-label="기타 소리 크기"><output id="gvo">130%</output></label>
   <label class="tg">빠르기 <select id="sp"><option value="40">느리게 ♩=40</option><option value="55">연습 ♩=55</option><option value="66">조금 느리게 ♩=66</option><option value="76">연습 ♩=76</option><option value="88">조금 느리게 ♩=88</option><option value="100" selected>기본 ♩=100</option><option value="112">더 빠르게 ♩=112</option><option value="126">매우 빠르게 ♩=126</option></select></label>
-  <label class="tg">바이올린 소리 <select id="tone"><option value="real">실제 녹음 (부드럽게)</option><option value="plain">떨림 없는 소리</option></select></label>
-  <span class="pos" id="pos"></span>
+  <label class="tg">바이올린 소리 <select id="tone"><option value="real">실제 바이올린 (고음질)</option><option value="plain">떨림 없는 소리</option></select></label>
+  <span class="pos" id="pos"></span><span id="sample-status" class="pos" role="status"></span>
 </div></div>
 
 <style>
@@ -113,6 +113,7 @@ ol{padding-left:1.2em;max-width:68ch}ol li{margin:8px 0}
     <li>빠르기는 느리게 → 연습 → 기본(♩=100) 순서로 올려요. 틀려도 멈추지 말고 박자만 지키기.</li><li>긴 음은 활을 같은 속도·같은 힘으로 곧게. 기타는 바이올린이 긴 음을 낼 때 소리가 묻히지 않게 살살.</li>
   </ol>
   <p class="note">원곡 리듬을 초보용으로 단순하게 다듬은 편곡이에요. 재생 소리는 녹음된 음을 높이만 바꿔 이은 것이라 연습용 기준음으로 들어 주세요.</p>
+<p class="note">악기 음원: <a href="https://github.com/nbrosowsky/tonejs-instruments/blob/master/sample-source-info.txt">ToneJS Instruments / VSO2</a> · CC BY 3.0. 음정 및 길이를 조정하여 재생합니다.</p>
 </section>
 
 <script src="https://cdn.jsdelivr.net/npm/abcjs@6.4.4/dist/abcjs-basic-min.js"></script>
@@ -203,13 +204,24 @@ function svgChord(fr,fi){
 $('dia').innerHTML=Object.entries(SH).map(([c,v])=>`<figure>${svgChord(v[0],v[1])}<figcaption>${c}${v[2]?`<small>${v[2]}</small>`:''}</figcaption></figure>`).join('');
 
 // ---- 재생 ----
-const VS={C4:60,E4:64,G4:67,A4:69,C5:72,E5:76,G5:79,A5:81},GS={E2:40,G2:43,A2:45,C3:48,D3:50,E3:52,G3:55,A3:57,C4:60,E4:64,G4:67};
+const VS={G3:55,A3:57,C4:60,E4:64,G4:67,A4:69,C5:72,E5:76,G5:79,A5:81},GS={E2:40,G2:43,A2:45,C3:48,D3:50,E3:52,G3:55,A3:57,C4:60,E4:64,G4:67};
 const hz=m=>440*2**((m-69)/12);
 let ctx=null,out=null,vbus=null,gbus=null,srcs=[],bank=null,loading=null,playing=false,raf=0,verb=null;
 function loadBank(){
   if(loading)return loading;
-  const get=(p,map)=>Promise.all(Object.entries(map).map(([k,m])=>fetch(`https://cdn.jsdelivr.net/npm/${p==='v'?'tonejs-instrument-violin-mp3@1.1.1':'tonejs-instrument-guitar-acoustic-mp3@1.1.2'}/${k}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>new Promise((ok,no)=>ctx.decodeAudioData(ab,ok,no))).then(buf=>({m,buf}))));
-  loading=Promise.all([get('v',VS),get('g',GS)]).then(([v,g])=>bank={v,g}).catch(()=>{loading=null;return null});
+  const decode=async(url)=>{const response=await fetch(url);if(!response.ok)throw Error('sample '+response.status);return ctx.decodeAudioData(await response.arrayBuffer())};
+  const get=async(p,map)=>{
+    const results=await Promise.allSettled(Object.entries(map).map(async([k,m])=>{
+      let buf;
+      if(p==='v'){
+        try{buf=await decode('https://cdn.jsdelivr.net/npm/tonejs-instrument-violin-wav@1.1.0/'+k+'.wav')}
+        catch(e){buf=await decode('https://cdn.jsdelivr.net/npm/tonejs-instrument-violin-mp3@1.1.1/'+k+'.mp3')}
+      }else buf=await decode('https://cdn.jsdelivr.net/npm/tonejs-instrument-guitar-acoustic-mp3@1.1.2/'+k+'.mp3');
+      return {m,buf};
+    }));
+    return results.filter(x=>x.status==='fulfilled').map(x=>x.value);
+  };
+  loading=Promise.all([bank?.v?.length?bank.v:get('v',VS),bank?.g?.length?bank.g:get('g',GS)]).then(([v,g])=>{bank={v,g};loading=null;return bank},()=>{loading=null;return bank});
   return loading;
 }
 function hall(){const len=Math.floor(ctx.sampleRate*2.2),b=ctx.createBuffer(2,len,ctx.sampleRate);
@@ -217,9 +229,9 @@ function hall(){const len=Math.floor(ctx.sampleRate*2.2),b=ctx.createBuffer(2,le
 function buses(){
   out=ctx.createGain();out.gain.value=.8;const comp=ctx.createDynamicsCompressor();comp.threshold.value=-9;comp.ratio.value=3;comp.knee.value=18;out.connect(comp).connect(ctx.destination);if(!verb)verb=hall();
   const cv=ctx.createConvolver();cv.buffer=verb;const wet=ctx.createGain();wet.gain.value=.32;cv.connect(wet).connect(out);
-  vbus=ctx.createGain();vbus.gain.value=vvol();const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2800;lp.Q.value=.55;
-  const pk=ctx.createBiquadFilter();pk.type='peaking';pk.frequency.value=2350;pk.gain.value=-5;pk.Q.value=1;
-  vbus.connect(lp).connect(pk);pk.connect(out);const vs=ctx.createGain();vs.gain.value=1.25;pk.connect(vs).connect(cv);
+  vbus=ctx.createGain();vbus.gain.value=vvol();const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=7800;lp.Q.value=.5;
+  const pk=ctx.createBiquadFilter();pk.type='peaking';pk.frequency.value=3100;pk.gain.value=-2;pk.Q.value=.85;
+  vbus.connect(lp).connect(pk);pk.connect(out);const vs=ctx.createGain();vs.gain.value=.65;pk.connect(vs).connect(cv);
   gbus=ctx.createGain();gbus.gain.value=1.5*gvol();const glp=ctx.createBiquadFilter();glp.type='lowpass';glp.frequency.value=4200;glp.Q.value=.55;const body=ctx.createBiquadFilter();body.type='peaking';body.frequency.value=260;body.Q.value=.85;body.gain.value=2.5;gbus.connect(glp).connect(body).connect(out);const gs=ctx.createGain();gs.gain.value=.8;body.connect(gs).connect(cv);
 }
 const vvol=()=>+$('vv').value/100,gvol=()=>+$('gv').value/100;
@@ -232,6 +244,18 @@ const near=(l,m)=>l.reduce((a,b)=>Math.abs(b.m-m)<Math.abs(a.m-m)?b:a);
 function env(g,t,end,vol,att,rel){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.setValueAtTime(vol,Math.max(t+att,end-rel));g.gain.linearRampToValueAtTime(0,end)}
 function samp(bus,l,t,m,vol,dur,att,rel){const s=near(l,m),src=ctx.createBufferSource(),g=ctx.createGain();
   src.buffer=s.buf;src.playbackRate.value=2**((m-s.m)/12);env(g,t,t+dur,vol,att,rel);src.connect(g).connect(bus);src.start(t);src.stop(t+dur+.02);srcs.push(src)}
+function bowed(t,m,dur,i){
+  const s=near(bank.v,m),src=ctx.createBufferSource(),g=ctx.createGain();
+  const rate=2**((m-s.m)/12),length=Math.min(dur+.09,s.buf.duration/rate-.015);
+  if(length<=.03){plain(t,m,dur);return}
+  src.buffer=s.buf;src.playbackRate.value=rate;
+  const att=Math.min(.065,dur*.12,length*.2),rel=Math.min(.13,dur*.23,length*.3);
+  const volume=.69*(1+.055*Math.sin(i*.81));
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(volume,t+att);
+  g.gain.linearRampToValueAtTime(volume*.94,Math.max(t+att,t+length-rel));
+  g.gain.linearRampToValueAtTime(0,t+length);
+  src.connect(g).connect(vbus);src.start(t);src.stop(t+length+.005);srcs.push(src);
+}
 function plain(t,m,dur){const o=ctx.createOscillator(),o2=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain(),g2=ctx.createGain();
   o.type='sawtooth';o2.type='triangle';o.frequency.value=o2.frequency.value=hz(m);g2.gain.value=.23;f.type='lowpass';f.frequency.value=1250;f.Q.value=.4;
   env(g,t,t+dur,.16,Math.min(.16,dur*.3),Math.min(.28,dur*.4));o.connect(g2).connect(f);o2.connect(f);f.connect(g).connect(vbus);o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05);srcs.push(o,o2)}
@@ -249,14 +273,15 @@ async function play(){
   if(!AC){$('pos').textContent='이 브라우저는 소리 재생을 지원하지 않아요.';return}
   if(!ctx)ctx=new AC();try{await ctx.resume()}catch(e){}
   playing=true;$('play').textContent='■ 멈춤';
-  if(!bank){$('pos').textContent='악기 소리 불러오는 중…';await loadBank();if(!playing)return}
+  if(!bank||!bank.v.length||!bank.g.length){$('pos').textContent='실제 악기 음원 불러오는 중…';await loadBank();if(!playing)return}
   buses();
-  const spb=60/+$('sp').value,t0=ctx.currentTime+.15,start=t0+4*spb,real=$('tone').value==='real'&&bank;
+  const spb=60/+$('sp').value,t0=ctx.currentTime+.15,start=t0+4*spb,real=$('tone').value==='real'&&bank?.v?.length;
+  $('sample-status').textContent=$('vn').checked&&$('tone').value==='real'?(real?'실제 바이올린 음원':'녹음 음원 로딩 실패 · 대체음'):'';
   for(let i=0;i<4;i++)tick(t0+i*spb,i===0);
   if($('vn').checked)notes.forEach((x,i)=>{if(x.tie)return;let d=x.d;for(let j=i+1;j<notes.length&&notes[j].tie;j++)d+=notes[j].d;
-    const t=start+x.t*spb,len=d*spb;real?samp(vbus,bank.v,t,x.m,.73,len+.20,Math.min(.16,len*.3),Math.min(.32,len*.45)):plain(t,x.m,len+.12)});
+    const t=start+x.t*spb,len=d*spb;real?bowed(t,x.m,len,i):plain(t,x.m,len+.12)});
   if($('gt').checked)gnotes.forEach(g=>{const t=start+g.t*spb,len=g.end?spb*4.8:spb*(g.d+1.45),vol=g.end?.64:([.86,.68,.77,.65][Math.round(g.t)%4]);
-    bank?samp(gbus,bank.g,t,g.m,vol,len,.012,.42):pluck(t,g.m,vol*.24,len)});
+    bank?.g?.length?samp(gbus,bank.g,t,g.m,vol,len,.012,.42):pluck(t,g.m,vol*.24,len)});
   const endT=start+TOTAL*spb+.8;
   const loop=()=>{if(!playing||!ctx)return;const now=ctx.currentTime;clearMarks();
     if(now<start)$('pos').textContent='준비… '+(1+Math.floor(Math.max(0,now-t0)/spb));
