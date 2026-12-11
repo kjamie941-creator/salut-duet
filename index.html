@@ -31,7 +31,7 @@ header h1{font-size:clamp(34px,7vw,52px);margin-top:14px}
 </style>
 <header class="band">
   <h1>사랑의 인사</h1>
-  <div class="meta">E. 엘가 곡 · 바이올린 + 클래식 기타 쉬운 합주 · C장조 · 4/4 · 16마디 · ♩=76</div>
+  <div class="meta">E. 엘가 곡 · 바이올린 + 클래식 기타 쉬운 합주 · C장조 · 4/4 · 16마디 · ♩=100</div>
   <div class="key">
     <span><b>⊓</b>내림활 (활 아래 끝 쪽부터)</span>
     <span><b>V</b>올림활</span>
@@ -57,7 +57,7 @@ output{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;width:
   <button class="play" id="play" type="button">▶ 합주 재생</button>
   <label class="tg"><input type="checkbox" id="vn" checked> 바이올린 <input type="range" class="vol" id="vv" min="0" max="200" value="80" aria-label="바이올린 소리 크기"><output id="vvo">80%</output></label>
   <label class="tg"><input type="checkbox" id="gt" checked> 기타 <input type="range" class="vol" id="gv" min="0" max="200" value="130" aria-label="기타 소리 크기"><output id="gvo">130%</output></label>
-  <label class="tg">빠르기 <select id="sp"><option value="40">느리게 ♩=40</option><option value="55">연습 ♩=55</option><option value="66">조금 느리게 ♩=66</option><option value="76" selected>기본 ♩=76</option><option value="88">조금 빠르게 ♩=88</option><option value="100">빠르게 ♩=100</option><option value="112">더 빠르게 ♩=112</option><option value="126">매우 빠르게 ♩=126</option></select></label>
+  <label class="tg">빠르기 <select id="sp"><option value="40">느리게 ♩=40</option><option value="55">연습 ♩=55</option><option value="66">조금 느리게 ♩=66</option><option value="76">연습 ♩=76</option><option value="88">조금 느리게 ♩=88</option><option value="100" selected>기본 ♩=100</option><option value="112">더 빠르게 ♩=112</option><option value="126">매우 빠르게 ♩=126</option></select></label>
   <label class="tg">바이올린 소리 <select id="tone"><option value="real">실제 녹음 (부드럽게)</option><option value="plain">떨림 없는 소리</option></select></label>
   <span class="pos" id="pos"></span>
 </div></div>
@@ -110,7 +110,7 @@ ol{padding-left:1.2em;max-width:68ch}ol li{margin:8px 0}
     <li>각자 따로: 바이올린은 <b>기타 소리만 켜고</b>, 기타는 <b>바이올린 소리만 켜고</b> ♩=40으로 따라 쳐요.</li>
     <li>한 줄(4마디)씩 맞춰요. 1–4마디 → 5–8마디 → 9–12마디 → 13–16마디.</li>
     <li>둘이 같이 칠 땐 기타가 “하나, 둘, 셋, 넷” 소리 내어 세고, 바이올린은 다음 첫 박에 들어가요.</li>
-    <li>빠르기는 느리게 → 연습 → 기본(♩=76) 순서로 올려요. 틀려도 멈추지 말고 박자만 지키기.</li><li>긴 음은 활을 같은 속도·같은 힘으로 곧게. 기타는 바이올린이 긴 음을 낼 때 소리가 묻히지 않게 살살.</li>
+    <li>빠르기는 느리게 → 연습 → 기본(♩=100) 순서로 올려요. 틀려도 멈추지 말고 박자만 지키기.</li><li>긴 음은 활을 같은 속도·같은 힘으로 곧게. 기타는 바이올린이 긴 음을 낼 때 소리가 묻히지 않게 살살.</li>
   </ol>
   <p class="note">원곡 리듬을 초보용으로 단순하게 다듬은 편곡이에요. 재생 소리는 녹음된 음을 높이만 바꿔 이은 것이라 연습용 기준음으로 들어 주세요.</p>
 </section>
