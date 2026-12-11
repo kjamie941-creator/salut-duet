@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>우아한 유령 | 합주 연습</title>
-<meta name="description" content="첨부 음원 기반 초보 합주 편곡 초안">
+<title>사랑의 인사 합주 악보</title>
+<meta name="description" content="엘가 사랑의 인사를 바이올린 초보와 클래식 기타 초보가 함께 치도록 만든 쉬운 합주 악보. 기타는 오선보와 TAB으로 된 아르페지오 반주. 바이올린 악보에 계이름, 손가락 번호, 활 방향이 적혀 있고 비브라토 없이 칠 수 있다.  실제 악기 소리 재생, 파트별 끄기, 빠르기 조절, 지금 칠 음 표시가 있다.">
 <style>
 /* VOICE: 조용하고 다정한 연습장. 보면대에 한 장만 올려 둔 느낌.
    IDEA: 레슨 선생님이 연필로 계이름·손가락·활 방향을 적어 준 한 장짜리 악보.
@@ -30,8 +30,8 @@ header h1{font-size:clamp(34px,7vw,52px);margin-top:14px}
 .key span b{color:var(--acc);font-size:18px;margin-right:4px}
 </style>
 <header class="band">
-  <nav style="display:flex;gap:18px;flex-wrap:wrap"><strong>우아한 유령</strong><a href="./salut.html" style="color:var(--acc)">사랑의 인사</a></nav><h1>우아한 유령</h1>
-  <div class="meta">William Bolcom · Graceful Ghost Rag · MP4 첫 연주 구간 00:01–01:51 · 초보 합주 24마디 · ♩=54 · 약 1분 47초</div>
+  <h1>사랑의 인사</h1>
+  <div class="meta">E. 엘가 곡 · 바이올린 + 클래식 기타 쉬운 합주 · C장조 · 4/4 · 16마디 · ♩=76</div>
   <div class="key">
     <span><b>⊓</b>내림활 (활 아래 끝 쪽부터)</span>
     <span><b>V</b>올림활</span>
@@ -57,7 +57,7 @@ output{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;width:
   <button class="play" id="play" type="button">▶ 합주 재생</button>
   <label class="tg"><input type="checkbox" id="vn" checked> 바이올린 <input type="range" class="vol" id="vv" min="0" max="200" value="80" aria-label="바이올린 소리 크기"><output id="vvo">80%</output></label>
   <label class="tg"><input type="checkbox" id="gt" checked> 기타 <input type="range" class="vol" id="gv" min="0" max="200" value="130" aria-label="기타 소리 크기"><output id="gvo">130%</output></label>
-  <label class="tg">빠르기 <select id="sp"><option value="52">느리게 ♩=52</option><option value="54" selected>기본 ♩=54</option><option value="60">연습 ♩=60</option><option value="66">빠르게 ♩=66</option></select></label>
+  <label class="tg">빠르기 <select id="sp"><option value="40">느리게 ♩=40</option><option value="55">연습 ♩=55</option><option value="66">조금 느리게 ♩=66</option><option value="76" selected>기본 ♩=76</option></select></label>
   <label class="tg">바이올린 소리 <select id="tone"><option value="real">실제 녹음 (부드럽게)</option><option value="plain">떨림 없는 소리</option></select></label>
   <span class="pos" id="pos"></span>
 </div></div>
@@ -75,7 +75,7 @@ output{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;width:
 <section class="band">
   <div class="part">클래식 기타 — 아르페지오 반주 (위: 오선보 · 아래: TAB)</div>
   <div class="paper"><div id="gscore"></div></div>
-  <p class="note">두 박마다 코드를 잡고 엄지 p → 검지 i → 중지 m → 검지 i 순으로 8분음표를 연주합니다. TAB과 코드표를 참고하세요.</p>
+  <p class="note">한 박에 한 음씩 퉁기는 반주예요. 마디 첫 음(가장 낮은 음)은 <b>엄지 p</b>, 그다음은 <b>검지 i(3번 줄)</b> → <b>중지 m(2번 줄)</b> → <b>검지 i</b>. 왼손은 마디 위 코드 모양을 미리 잡아 두면 돼요. TAB 숫자는 줄(위가 1번 줄)과 프렛 번호예요. 마지막 마디는 C 화음을 엄지로 천천히 한 번 쓸어내려요.</p>
 </section>
 
 <section class="band">
@@ -86,7 +86,7 @@ output{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;width:
     <label class="tg"><input type="checkbox" id="o-fing" checked> 손가락 번호</label>
     <label class="tg"><input type="checkbox" id="o-bow" checked> 활 방향</label>
   </div>
-  <p class="note">운지의 G/D/A/E는 현 이름, 숫자는 손가락 번호입니다. ↓는 낮은 위치, ↑는 높은 위치입니다. 비브라토 없이 부드럽게 연주하세요.</p>
+  <p class="note">비브라토 없이 쳐도 되는 곡이에요. 6·8마디의 ♯음은 3번 손가락을 반음 위로(3↑). 마지막 두 마디는 붙임줄이라 활 하나로 8박이 길면 15마디 끝에서 활을 한 번 바꿔도 괜찮아요.</p>
 </section>
 
 <style>
@@ -99,23 +99,56 @@ h2{font-size:clamp(26px,4vw,34px);margin-bottom:6px}
 ol{padding-left:1.2em;max-width:68ch}ol li{margin:8px 0}
 </style>
 <section class="band">
-  <h2>기타 왼손 코드 모양</h2>
+  <h2>기타 왼손 모양 7개</h2>
   <div class="meta">반주에서 잡는 코드 모양이에요. 세로선 왼쪽이 6번 줄(굵은 줄). 동그라미 숫자는 손가락, ○ 개방현, × 치지 않는 줄.</div>
   <div class="dia" id="dia"></div>
 </section>
 
 <section class="band">
   <h2>이렇게 연습해 보세요</h2>
-  <ol><li>기본 속도 ♩=54에서 원본 첫 약 1분 50초의 진행을 따라 연습하세요.</li><li>각 파트를 따로 켜고 4마디씩 나누어 연습하세요.</li><li>기타는 두 박마다 코드를 잡고 부드럽게 아르페지오를 연주하세요.</li></ol>
-  <p class="note">원본 MP4의 00:01.15–01:50.58 구간에서 추출한 192박의 음정 후보와 화성 추정을 시간순으로 단순화했습니다. 새 반복을 삽입하지 않았으며 원곡의 정확한 채보는 아닙니다. 복합 피아노 음원의 선율·화성 분리 오차가 있을 수 있습니다.</p>
+  <ol>
+    <li>각자 따로: 바이올린은 <b>기타 소리만 켜고</b>, 기타는 <b>바이올린 소리만 켜고</b> ♩=40으로 따라 쳐요.</li>
+    <li>한 줄(4마디)씩 맞춰요. 1–4마디 → 5–8마디 → 9–12마디 → 13–16마디.</li>
+    <li>둘이 같이 칠 땐 기타가 “하나, 둘, 셋, 넷” 소리 내어 세고, 바이올린은 다음 첫 박에 들어가요.</li>
+    <li>빠르기는 느리게 → 연습 → 기본(♩=76) 순서로 올려요. 틀려도 멈추지 말고 박자만 지키기.</li><li>긴 음은 활을 같은 속도·같은 힘으로 곧게. 기타는 바이올린이 긴 음을 낼 때 소리가 묻히지 않게 살살.</li>
+  </ol>
+  <p class="note">원곡 리듬을 초보용으로 단순하게 다듬은 편곡이에요. 재생 소리는 녹음된 음을 높이만 바꿔 이은 것이라 연습용 기준음으로 들어 주세요.</p>
 </section>
 
 <script src="https://cdn.jsdelivr.net/npm/abcjs@6.4.4/dist/abcjs-basic-min.js"></script>
 <script>
 {
-const BARS=[[["=E/",0.5,"Am","D1","미",64],["^C/",0.5,"","G3↑","도♯",61],["=C",1,"","G3","도",60],["=B",1,"Em","A1","시",71],["=C",1,"","G3","도",60]],[["=G/",0.5,"Fmaj7","D3","솔",67],["=F/",0.5,"","D2↓","파",65],["=D/",0.5,"","D0","레",62],["=F/",0.5,"","D2↓","파",65],["=F",1,"Cm","D2↓","파",65],["=C",1,"","G3","도",60]],[["=F",1,"Fmaj7","D2↓","파",65],["=A/",0.5,"","A0","라",69],["^G/",0.5,"","D3↑","솔♯",68],["=E",1,"Am","D1","미",64],["=D/",0.5,"","D0","레",62],["_E/",0.5,"","D1↓","미♭",63]],[["=B/",0.5,"Am7","A1","시",71],["_B/",0.5,"","A1↓","시♭",70],["^F/",0.5,"","D2","파♯",66],["_E/",0.5,"","D1↓","미♭",63],["_E",1,"B7","D1↓","미♭",63],["=A",1,"","A0","라",69]],[["=d",1,"E7","A3","레",74],["=c",1,"","A2↓","도",72],["=B",1,"Em","A1","시",71],["=A/",0.5,"","A0","라",69],["=G/",0.5,"","D3","솔",67]],[["=A/",0.5,"Fmaj7","A0","라",69],["^F/",0.5,"","D2","파♯",66],["=D/",0.5,"","D0","레",62],["=C/",0.5,"","G3","도",60],["=G",1,"G7","D3","솔",67],["=E",1,"","D1","미",64]],[["=G/",0.5,"Fmaj7","D3","솔",67],["=E/",0.5,"","D1","미",64],["=A",1,"","A0","라",69],["=E/",0.5,"E7","D1","미",64],["=D/",0.5,"","D0","레",62],["=E",1,"","D1","미",64]],[["=B/",0.5,"Fmaj7","A1","시",71],["=c/",0.5,"","A2↓","도",72],["=C",1,"","G3","도",60],["=A",1,"","A0","라",69],["=e",1,"","E0","미",76]],[["=F/",0.5,"E7","D2↓","파",65],["^G/",0.5,"","D3↑","솔♯",68],["=B",1,"","A1","시",71],["=E",1,"Em","D1","미",64],["=C",1,"","G3","도",60]],[["=c",1,"Fmaj7","A2↓","도",72],["=c",1,"","A2↓","도",72],["=F",1,"G7","D2↓","파",65],["^F/",0.5,"","D2","파♯",66],["=G/",0.5,"","D3","솔",67]],[["=A",1,"A7","A0","라",69],["^C/",0.5,"","G3↑","도♯",61],["=D/",0.5,"","D0","레",62],["^G",1,"E7","D3↑","솔♯",68],["=A",1,"","A0","라",69]],[["^F",1,"Am7","D2","파♯",66],["=D/",0.5,"","D0","레",62],["=C/",0.5,"","G3","도",60],["^F/",0.5,"B7","D2","파♯",66],["_E/",0.5,"","D1↓","미♭",63],["^g",1,"","E2","솔♯",80]],[["=B/",0.5,"G","A1","시",71],["=d/",0.5,"","A3","레",74],["=d",1,"","A3","레",74],["=C/",0.5,"Am7","G3","도",60],["=D/",0.5,"","D0","레",62],["=D",1,"","D0","레",62]],[["=C",1,"Fmaj7","G3","도",60],["=C",1,"","G3","도",60],["=F",1,"G7","D2↓","파",65],["_B/",0.5,"","A1↓","시♭",70],["=G/",0.5,"","D3","솔",67]],[["=A",1,"A7","A0","라",69],["^C/",0.5,"","G3↑","도♯",61],["=D/",0.5,"","D0","레",62],["=D/",0.5,"E7","D0","레",62],["=E/",0.5,"","D1","미",64],["=E",1,"","D1","미",64]],[["=A",1,"Fmaj7","A0","라",69],["=F",1,"","D2↓","파",65],["=C/",0.5,"","G3","도",60],["=D/",0.5,"","D0","레",62],["=D/",0.5,"","D0","레",62],["^C/",0.5,"","G3↑","도♯",61]],[["=E/",0.5,"Am","D1","미",64],["_E/",0.5,"","D1↓","미♭",63],["=E",1,"","D1","미",64],["=E/",0.5,"","D1","미",64],["_E/",0.5,"","D1↓","미♭",63],["=E",1,"","D1","미",64]],[["_B/",0.5,"Fmaj7","A1↓","시♭",70],["=c/",0.5,"","A2↓","도",72],["=F",1,"","D2↓","파",65],["=C",1,"C","G3","도",60],["=E",1,"","D1","미",64]],[["=C",1,"Am","G3","도",60],["_E/",0.5,"","D1↓","미♭",63],["=C/",0.5,"","G3","도",60],["=C",1,"","G3","도",60],["=E",1,"","D1","미",64]],[["=E",1,"Fmaj7","D1","미",64],["=C",1,"","G3","도",60],["=E",1,"C","D1","미",64],["=B/",0.5,"","A1","시",71],["_B/",0.5,"","A1↓","시♭",70]],[["_B/",0.5,"Fmaj7","A1↓","시♭",70],["=A/",0.5,"","A0","라",69],["=C/",0.5,"","G3","도",60],["_E/",0.5,"","D1↓","미♭",63],["=E",1,"C","D1","미",64],["=B",1,"","A1","시",71]],[["_B/",0.5,"Fmaj7","A1↓","시♭",70],["=A/",0.5,"","A0","라",69],["=A/",0.5,"","A0","라",69],["^G/",0.5,"","D3↑","솔♯",68],["^G",1,"E7","D3↑","솔♯",68],["_E",1,"","D1↓","미♭",63]],[["=A",1,"Dm","A0","라",69],["=F",1,"","D2↓","파",65],["=F",1,"F","D2↓","파",65],["=F/",0.5,"","D2↓","파",65],["=G/",0.5,"","D3","솔",67]],[["^C2",2,"A7","G3↑","도♯",61],["_E",1,"","D1↓","미♭",63],["=D/",0.5,"","D0","레",62],["=C/",0.5,"","G3","도",60]]];
-const gBars=["\"Am\"\"_p\"=A, \"_i\"=A \"_m\"=c \"_i\"=A \"Em\"\"_p\"=E, \"_i\"=G \"_m\"=B \"_i\"=G ","\"Fmaj7\"\"_p\"=F \"_i\"=A \"_m\"=c \"_i\"=A \"Cm\"\"_p\"=C \"_i\"=G \"_m\"=c \"_i\"=G ","\"Fmaj7\"\"_p\"=F \"_i\"=A \"_m\"=c \"_i\"=A \"Am\"\"_p\"=A, \"_i\"=A \"_m\"=c \"_i\"=A ","\"Am7\"\"_p\"=A, \"_i\"=G \"_m\"=c \"_i\"=G \"B7\"\"_p\"=B, \"_i\"=A \"_m\"=B \"_i\"=A ","\"E7\"\"_p\"=E, \"_i\"^G \"_m\"=B \"_i\"^G \"Em\"\"_p\"=E, \"_i\"=G \"_m\"=B \"_i\"=G ","\"Fmaj7\"\"_p\"=F \"_i\"=A \"_m\"=c \"_i\"=A \"G7\"\"_p\"=G, \"_i\"=G \"_m\"=B \"_i\"=G ","\"Fmaj7\"\"_p\"=F \"_i\"=A \"_m\"=c \"_i\"=A \"E7\"\"_p\"=E, \"_i\"^G \"_m\"=B \"_i\"^G ","\"Fmaj7\"\"_p\"=F \"_i\"=A \"_m\"=c \"_i\"=A \"Fmaj7\"\"_p\"=F \"_i\"=A \"_m\"=c \"_i\"=A ","\"E7\"\"_p\"=E, \"_i\"^G \"_m\"=B \"_i\"^G \"Em\"\"_p\"=E, \"_i\"=G \"_m\"=B \"_i\"=G ","\"Fmaj7\"\"_p\"=F \"_i\"=A \"_m\"=c \"_i\"=A \"G7\"\"_p\"=G, \"_i\"=G \"_m\"=B \"_i\"=G ","\"A7\"\"_p\"=A, \"_i\"=G \"_m\"^c \"_i\"=G \"E7\"\"_p\"=E, \"_i\"^G \"_m\"=B \"_i\"^G ","\"Am7\"\"_p\"=A, \"_i\"=G \"_m\"=c \"_i\"=G \"B7\"\"_p\"=B, \"_i\"=A \"_m\"=B \"_i\"=A ","\"G\"\"_p\"=G, \"_i\"=G \"_m\"=B \"_i\"=G \"Am7\"\"_p\"=A, \"_i\"=G \"_m\"=c \"_i\"=G ","\"Fmaj7\"\"_p\"=F \"_i\"=A \"_m\"=c \"_i\"=A \"G7\"\"_p\"=G, \"_i\"=G \"_m\"=B \"_i\"=G ","\"A7\"\"_p\"=A, \"_i\"=G \"_m\"^c \"_i\"=G \"E7\"\"_p\"=E, \"_i\"^G \"_m\"=B \"_i\"^G ","\"Fmaj7\"\"_p\"=F \"_i\"=A \"_m\"=c \"_i\"=A \"Fmaj7\"\"_p\"=F \"_i\"=A \"_m\"=c \"_i\"=A ","\"Am\"\"_p\"=A, \"_i\"=A \"_m\"=c \"_i\"=A \"Am\"\"_p\"=A, \"_i\"=A \"_m\"=c \"_i\"=A ","\"Fmaj7\"\"_p\"=F \"_i\"=A \"_m\"=c \"_i\"=A \"C\"\"_p\"=C \"_i\"=G \"_m\"=c \"_i\"=G ","\"Am\"\"_p\"=A, \"_i\"=A \"_m\"=c \"_i\"=A \"Am\"\"_p\"=A, \"_i\"=A \"_m\"=c \"_i\"=A ","\"Fmaj7\"\"_p\"=F \"_i\"=A \"_m\"=c \"_i\"=A \"C\"\"_p\"=C \"_i\"=G \"_m\"=c \"_i\"=G ","\"Fmaj7\"\"_p\"=F \"_i\"=A \"_m\"=c \"_i\"=A \"C\"\"_p\"=C \"_i\"=G \"_m\"=c \"_i\"=G ","\"Fmaj7\"\"_p\"=F \"_i\"=A \"_m\"=c \"_i\"=A \"E7\"\"_p\"=E, \"_i\"^G \"_m\"=B \"_i\"^G ","\"Dm\"\"_p\"=D \"_i\"=A \"_m\"=d \"_i\"=A \"F\"\"_p\"=F \"_i\"=A \"_m\"=c \"_i\"=A ","\"A7\"\"_p\"=A, \"_i\"=G \"_m\"^c \"_i\"=G \"A7\"\"_p\"=A, \"_i\"=G \"_m\"^c \"_i\"=G "];
-const gnotes=[{"t":0,"m":45,"d":0.5},{"t":0.5,"m":57,"d":0.5},{"t":1,"m":60,"d":0.5},{"t":1.5,"m":57,"d":0.5},{"t":2,"m":40,"d":0.5},{"t":2.5,"m":55,"d":0.5},{"t":3,"m":59,"d":0.5},{"t":3.5,"m":55,"d":0.5},{"t":4,"m":53,"d":0.5},{"t":4.5,"m":57,"d":0.5},{"t":5,"m":60,"d":0.5},{"t":5.5,"m":57,"d":0.5},{"t":6,"m":48,"d":0.5},{"t":6.5,"m":55,"d":0.5},{"t":7,"m":60,"d":0.5},{"t":7.5,"m":55,"d":0.5},{"t":8,"m":53,"d":0.5},{"t":8.5,"m":57,"d":0.5},{"t":9,"m":60,"d":0.5},{"t":9.5,"m":57,"d":0.5},{"t":10,"m":45,"d":0.5},{"t":10.5,"m":57,"d":0.5},{"t":11,"m":60,"d":0.5},{"t":11.5,"m":57,"d":0.5},{"t":12,"m":45,"d":0.5},{"t":12.5,"m":55,"d":0.5},{"t":13,"m":60,"d":0.5},{"t":13.5,"m":55,"d":0.5},{"t":14,"m":47,"d":0.5},{"t":14.5,"m":57,"d":0.5},{"t":15,"m":59,"d":0.5},{"t":15.5,"m":57,"d":0.5},{"t":16,"m":40,"d":0.5},{"t":16.5,"m":56,"d":0.5},{"t":17,"m":59,"d":0.5},{"t":17.5,"m":56,"d":0.5},{"t":18,"m":40,"d":0.5},{"t":18.5,"m":55,"d":0.5},{"t":19,"m":59,"d":0.5},{"t":19.5,"m":55,"d":0.5},{"t":20,"m":53,"d":0.5},{"t":20.5,"m":57,"d":0.5},{"t":21,"m":60,"d":0.5},{"t":21.5,"m":57,"d":0.5},{"t":22,"m":43,"d":0.5},{"t":22.5,"m":55,"d":0.5},{"t":23,"m":59,"d":0.5},{"t":23.5,"m":55,"d":0.5},{"t":24,"m":53,"d":0.5},{"t":24.5,"m":57,"d":0.5},{"t":25,"m":60,"d":0.5},{"t":25.5,"m":57,"d":0.5},{"t":26,"m":40,"d":0.5},{"t":26.5,"m":56,"d":0.5},{"t":27,"m":59,"d":0.5},{"t":27.5,"m":56,"d":0.5},{"t":28,"m":53,"d":0.5},{"t":28.5,"m":57,"d":0.5},{"t":29,"m":60,"d":0.5},{"t":29.5,"m":57,"d":0.5},{"t":30,"m":53,"d":0.5},{"t":30.5,"m":57,"d":0.5},{"t":31,"m":60,"d":0.5},{"t":31.5,"m":57,"d":0.5},{"t":32,"m":40,"d":0.5},{"t":32.5,"m":56,"d":0.5},{"t":33,"m":59,"d":0.5},{"t":33.5,"m":56,"d":0.5},{"t":34,"m":40,"d":0.5},{"t":34.5,"m":55,"d":0.5},{"t":35,"m":59,"d":0.5},{"t":35.5,"m":55,"d":0.5},{"t":36,"m":53,"d":0.5},{"t":36.5,"m":57,"d":0.5},{"t":37,"m":60,"d":0.5},{"t":37.5,"m":57,"d":0.5},{"t":38,"m":43,"d":0.5},{"t":38.5,"m":55,"d":0.5},{"t":39,"m":59,"d":0.5},{"t":39.5,"m":55,"d":0.5},{"t":40,"m":45,"d":0.5},{"t":40.5,"m":55,"d":0.5},{"t":41,"m":61,"d":0.5},{"t":41.5,"m":55,"d":0.5},{"t":42,"m":40,"d":0.5},{"t":42.5,"m":56,"d":0.5},{"t":43,"m":59,"d":0.5},{"t":43.5,"m":56,"d":0.5},{"t":44,"m":45,"d":0.5},{"t":44.5,"m":55,"d":0.5},{"t":45,"m":60,"d":0.5},{"t":45.5,"m":55,"d":0.5},{"t":46,"m":47,"d":0.5},{"t":46.5,"m":57,"d":0.5},{"t":47,"m":59,"d":0.5},{"t":47.5,"m":57,"d":0.5},{"t":48,"m":43,"d":0.5},{"t":48.5,"m":55,"d":0.5},{"t":49,"m":59,"d":0.5},{"t":49.5,"m":55,"d":0.5},{"t":50,"m":45,"d":0.5},{"t":50.5,"m":55,"d":0.5},{"t":51,"m":60,"d":0.5},{"t":51.5,"m":55,"d":0.5},{"t":52,"m":53,"d":0.5},{"t":52.5,"m":57,"d":0.5},{"t":53,"m":60,"d":0.5},{"t":53.5,"m":57,"d":0.5},{"t":54,"m":43,"d":0.5},{"t":54.5,"m":55,"d":0.5},{"t":55,"m":59,"d":0.5},{"t":55.5,"m":55,"d":0.5},{"t":56,"m":45,"d":0.5},{"t":56.5,"m":55,"d":0.5},{"t":57,"m":61,"d":0.5},{"t":57.5,"m":55,"d":0.5},{"t":58,"m":40,"d":0.5},{"t":58.5,"m":56,"d":0.5},{"t":59,"m":59,"d":0.5},{"t":59.5,"m":56,"d":0.5},{"t":60,"m":53,"d":0.5},{"t":60.5,"m":57,"d":0.5},{"t":61,"m":60,"d":0.5},{"t":61.5,"m":57,"d":0.5},{"t":62,"m":53,"d":0.5},{"t":62.5,"m":57,"d":0.5},{"t":63,"m":60,"d":0.5},{"t":63.5,"m":57,"d":0.5},{"t":64,"m":45,"d":0.5},{"t":64.5,"m":57,"d":0.5},{"t":65,"m":60,"d":0.5},{"t":65.5,"m":57,"d":0.5},{"t":66,"m":45,"d":0.5},{"t":66.5,"m":57,"d":0.5},{"t":67,"m":60,"d":0.5},{"t":67.5,"m":57,"d":0.5},{"t":68,"m":53,"d":0.5},{"t":68.5,"m":57,"d":0.5},{"t":69,"m":60,"d":0.5},{"t":69.5,"m":57,"d":0.5},{"t":70,"m":48,"d":0.5},{"t":70.5,"m":55,"d":0.5},{"t":71,"m":60,"d":0.5},{"t":71.5,"m":55,"d":0.5},{"t":72,"m":45,"d":0.5},{"t":72.5,"m":57,"d":0.5},{"t":73,"m":60,"d":0.5},{"t":73.5,"m":57,"d":0.5},{"t":74,"m":45,"d":0.5},{"t":74.5,"m":57,"d":0.5},{"t":75,"m":60,"d":0.5},{"t":75.5,"m":57,"d":0.5},{"t":76,"m":53,"d":0.5},{"t":76.5,"m":57,"d":0.5},{"t":77,"m":60,"d":0.5},{"t":77.5,"m":57,"d":0.5},{"t":78,"m":48,"d":0.5},{"t":78.5,"m":55,"d":0.5},{"t":79,"m":60,"d":0.5},{"t":79.5,"m":55,"d":0.5},{"t":80,"m":53,"d":0.5},{"t":80.5,"m":57,"d":0.5},{"t":81,"m":60,"d":0.5},{"t":81.5,"m":57,"d":0.5},{"t":82,"m":48,"d":0.5},{"t":82.5,"m":55,"d":0.5},{"t":83,"m":60,"d":0.5},{"t":83.5,"m":55,"d":0.5},{"t":84,"m":53,"d":0.5},{"t":84.5,"m":57,"d":0.5},{"t":85,"m":60,"d":0.5},{"t":85.5,"m":57,"d":0.5},{"t":86,"m":40,"d":0.5},{"t":86.5,"m":56,"d":0.5},{"t":87,"m":59,"d":0.5},{"t":87.5,"m":56,"d":0.5},{"t":88,"m":50,"d":0.5},{"t":88.5,"m":57,"d":0.5},{"t":89,"m":62,"d":0.5},{"t":89.5,"m":57,"d":0.5},{"t":90,"m":53,"d":0.5},{"t":90.5,"m":57,"d":0.5},{"t":91,"m":60,"d":0.5},{"t":91.5,"m":57,"d":0.5},{"t":92,"m":45,"d":0.5},{"t":92.5,"m":55,"d":0.5},{"t":93,"m":61,"d":0.5},{"t":93.5,"m":55,"d":0.5},{"t":94,"m":45,"d":0.5},{"t":94.5,"m":55,"d":0.5},{"t":95,"m":61,"d":0.5},{"t":95.5,"m":55,"d":0.5}];
+const n=(a,d,c,f,nm,m,x)=>[a,d,c,f,nm,m,x];
+const BARS=[
+ [n("e2",2,"C","0","미",76),n("G",1,"","3","솔",67),n("e",1,"","0","미",76)],
+ [n("d",1,"Am","3","레",74),n("c",1,"","2","도",72),n("B",1,"","1","시",71),n("c",1,"","2","도",72)],
+ [n("f2",2,"Dm","1","파",77),n("f2",2,"","1","파",77)],
+ [n("f2",2,"G","1","파",77),n("E2",2,"","1","미",64)],
+ [n("e2",2,"C","0","미",76),n("^G",1,"","3↑","솔#",68),n("e",1,"","0","미",76)],
+ [n("d",1,"Am","3","레",74),n("c",1,"","2","도",72),n("B",1,"","1","시",71),n("c",1,"","2","도",72)],
+ [n("d2",2,"Dm","3","레",74),n("d2",2,"","3","레",74)],
+ [n("d3",3,"G","3","레",74),n("^d",1,"","3↑","레#",75)],
+ [n("e2",2,"C","0","미",76),n("G",1,"","3","솔",67),n("e",1,"","0","미",76)],
+ [n("d",1,"Am","3","레",74),n("c",1,"","2","도",72),n("B",1,"","1","시",71),n("c",1,"","2","도",72)],
+ [n("a2",2,"F","3","라",81),n("a2",2,"A","3","라",81)],
+ [n("a2",2,"Dm","3","라",81),n("g",1,"G","2","솔",79),n("f",1,"","1","파",77)],
+ [n("e2",2,"C","0","미",76),n("d",1,"","3","레",74),n("c",1,"","2","도",72)],
+ [n("A2",2,"F","0","라",69),n("B2",2,"G","1","시",71)],
+ [n("c4-",4,"Fm","2","도",72)],
+ [n("c4",4,"C","","",72,"tie")]];
+// 기타 (적힌 음 기준 ABC, 실제 소리는 한 옥타브 아래). 박마다 한 음: p i m i
+const P={C:["C","G","c","G"],Am:["A,","A","c","A"],Dm:["D","A","d","A"],G:["G,","G","B","G"],F:["F","A","c","A"],Fm:["F","_A","c","_A"]};
+const H={F:["F","c"],A:["A,","^c"],Dm:["D","d"],G:["G,","B"]};
+const GB=[["C"],["Am"],["Dm"],["G"],["C"],["Am"],["Dm"],["G"],["C"],["Am"],["F","A"],["Dm","G"],["C"],["F","G"],["Fm"],["END"]];
+const RH=["p","i","m","i"];
+const MIDI=t=>{const m=t.match(/^([_^]?)([A-Ga-g])(,*)/);const st={C:0,D:2,E:4,F:5,G:7,A:9,B:11};let v=60+st[m[2].toUpperCase()]+(m[2]>='a'?12:0)-12*m[3].length+(m[1]==='^'?1:m[1]==='_'?-1:0);return v};
+const gnotes=[],gBars=[];let gabc='';
+GB.forEach((b,bi)=>{const t0=bi*4;
+  if(b[0]==='END'){gBars.push(`"C"!arpeggio![C G c e]4`);["C","G","c","e"].forEach((x,k)=>gnotes.push({t:t0+k*.06,m:MIDI(x)-12,d:4,end:true}));return}
+  gabc='';let seq=b.length===1?P[b[0]].map((x,i)=>[x,i?'':b[0]]):[...H[b[0]].map((x,i)=>[x,i?'':b[0]]),...H[b[1]].map((x,i)=>[x,i?'':b[1]])];
+  seq.forEach(([x,c],i)=>{gabc+=`${c?`"${c}"`:''}"_${RH[seq.length===4&&b.length===1?i:(i%2?2:0)]}"${x} `;gnotes.push({t:t0+i,m:MIDI(x)-12,d:i%2?1:2})});
+  gBars.push(gabc);
+});
 const $=id=>document.getElementById(id);
 const notes=[];let TOTAL=0;{let t=0,bow=0;BARS.forEach(b=>b.forEach(x=>{const tie=x[6]==='tie';notes.push({t,d:x[1],m:x[5],tie,bow:tie?null:(bow++%2?'V':'D')});t+=x[1]}));TOTAL=t}
 function abc(){
@@ -132,7 +165,7 @@ function render(){
     wrap:{minSpacing:1.5,maxSpacing:2.8,preferredMeasuresPerLine:narrow?2:4},paddingtop:8,paddingbottom:10,paddingleft:4,paddingright:4};
   ABCJS.renderAbc('score',abc(),o);
   const per=narrow?2:4,gtxt=gBars.map((b,i)=>b+(i===gBars.length-1?'|]':(i+1)%per?'| ':'|\n')).join('');
-  ABCJS.renderAbc('gscore',`X:2\nM:4/4\nL:1/8\nK:C\n%%annotationfont Helvetica 11\n%%gchordfont Helvetica 14 bold\n${gtxt}`,{responsive:'resize',add_classes:true,staffwidth:narrow?360:720,scale:narrow?1:1.15,paddingtop:8,paddingbottom:10,paddingleft:4,paddingright:4,tablature:[{instrument:'guitar',label:''}]});
+  ABCJS.renderAbc('gscore',`X:2\nM:4/4\nL:1/4\nK:C\n%%annotationfont Helvetica 11\n%%gchordfont Helvetica 14 bold\n${gtxt}`,{responsive:'resize',add_classes:true,staffwidth:narrow?360:720,scale:narrow?1:1.15,paddingtop:8,paddingbottom:10,paddingleft:4,paddingright:4,tablature:[{instrument:'guitar',label:''}]});
   vEls=[...document.querySelectorAll('#score .abcjs-note')];
   const gm=new Map();document.querySelectorAll('#gscore .abcjs-note').forEach(e=>{const c=e.getAttribute('class'),k=(c.match(/abcjs-mm(\d+)/)||[])[1]+'-'+(c.match(/abcjs-n(\d+)/)||[])[1];if(!gm.has(k))gm.set(k,[]);gm.get(k).push(e)});gEls=[...gm.values()];
 }
@@ -140,7 +173,7 @@ function render(){
 let lastN=innerWidth<640;addEventListener('resize',()=>{const v=innerWidth<640;if(v!==lastN){lastN=v;render()}});
 render();
 
-const SH={"Am":["x02210","x-231-"],"Em":["022000","-23---"],"Fmaj7":["xx3210","xx321-"],"Cm":["x3101x","x31-2x"],"Am7":["x02010","x-2-1-"],"B7":["x21202","x213-4"],"E7":["020100","-2-1--"],"G7":["320001","32---1"],"A7":["x02020","x-1-2-"],"G":["320003","21---3"],"C":["x32010","x32-1-"],"Dm":["xx0231","xx-231"],"F":["xx3211","xx3211","작은 폼"]};
+const SH={C:["x32010","x32-1-"],Am:["x02210","x-231-"],Dm:["xx0231","xx-231"],G:["320003","21---3"],F:["xx3211","xx3211","작은 폼"],A:["x02220","x-123-"],Fm:["xx3111","xx3111","작은 폼 · 검지로 1~3번 줄"]};
 function svgChord(fr,fi){
   const x0=16,dx=13.6,y0=24,dy=20;let s=`<svg viewBox="0 0 100 112" role="img"><g stroke="currentColor" stroke-width="1.2"><line x1="${x0}" y1="${y0}" x2="${x0+5*dx}" y2="${y0}" stroke-width="4"/>`;
   for(let f=1;f<=4;f++)s+=`<line x1="${x0}" y1="${y0+f*dy}" x2="${x0+5*dx}" y2="${y0+f*dy}"/>`;
@@ -179,8 +212,8 @@ function buses(){
 const vvol=()=>+$('vv').value/100,gvol=()=>+$('gv').value/100;
 function volUI(){$('vvo').textContent=$('vv').value+'%';$('gvo').textContent=$('gv').value+'%';
   if(ctx&&vbus)vbus.gain.setTargetAtTime(vvol(),ctx.currentTime,.05);if(ctx&&gbus)gbus.gain.setTargetAtTime(1.5*gvol(),ctx.currentTime,.05);
-  try{localStorage.setItem('ghost-vol-v1',JSON.stringify([$('vv').value,$('gv').value]))}catch(e){}}
-try{const v=JSON.parse(localStorage.getItem('ghost-vol-v1')||'null');if(v){$('vv').value=v[0];$('gv').value=v[1]}}catch(e){}
+  try{localStorage.setItem('salut-vol-v2',JSON.stringify([$('vv').value,$('gv').value]))}catch(e){}}
+try{const v=JSON.parse(localStorage.getItem('salut-vol-v2')||'null');if(v){$('vv').value=v[0];$('gv').value=v[1]}}catch(e){}
 $('vv').addEventListener('input',volUI);$('gv').addEventListener('input',volUI);volUI();
 const near=(l,m)=>l.reduce((a,b)=>Math.abs(b.m-m)<Math.abs(a.m-m)?b:a);
 function env(g,t,end,vol,att,rel){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.setValueAtTime(vol,Math.max(t+att,end-rel));g.gain.linearRampToValueAtTime(0,end)}
@@ -209,14 +242,14 @@ async function play(){
   for(let i=0;i<4;i++)tick(t0+i*spb,i===0);
   if($('vn').checked)notes.forEach((x,i)=>{if(x.tie)return;let d=x.d;for(let j=i+1;j<notes.length&&notes[j].tie;j++)d+=notes[j].d;
     const t=start+x.t*spb,len=d*spb;real?samp(vbus,bank.v,t,x.m,.73,len+.20,Math.min(.16,len*.3),Math.min(.32,len*.45)):plain(t,x.m,len+.12)});
-  if($('gt').checked)gnotes.forEach(g=>{const t=start+g.t*spb,len=spb*(g.d+1.35),vol=[.84,.63,.75,.62][Math.round(g.t*2)%4];
+  if($('gt').checked)gnotes.forEach(g=>{const t=start+g.t*spb,len=g.end?spb*4.8:spb*(g.d+1.45),vol=g.end?.64:([.86,.68,.77,.65][Math.round(g.t)%4]);
     bank?samp(gbus,bank.g,t,g.m,vol,len,.012,.42):pluck(t,g.m,vol*.24,len)});
   const endT=start+TOTAL*spb+.8;
   const loop=()=>{if(!playing||!ctx)return;const now=ctx.currentTime;clearMarks();
     if(now<start)$('pos').textContent='준비… '+(1+Math.floor(Math.max(0,now-t0)/spb));
     else if(now<endT){const beat=(now-start)/spb;let k=0;for(let i=0;i<notes.length;i++)if(notes[i].t<=beat)k=i;vEls[k]&&vEls[k].classList.add('now');
-      let gk=0;const gs=gnotes;gs.forEach((x,i)=>{if(x.t<=beat)gk=i});gEls[gk]&&gEls[gk].forEach(e=>e.classList.add('now'));
-      $('pos').textContent=`${Math.min(BARS.length,Math.floor(beat/4)+1)} / ${BARS.length}마디`}
+      let gk=0;const gs=gnotes.filter(x=>!x.end||x===gnotes.find(y=>y.end));gs.forEach((x,i)=>{if(x.t<=beat)gk=i});gEls[gk]&&gEls[gk].forEach(e=>e.classList.add('now'));
+      $('pos').textContent=`${Math.min(16,Math.floor(beat/4)+1)} / 16마디`}
     else{stop();return}
     raf=requestAnimationFrame(loop)};
   loop();
