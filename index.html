@@ -55,8 +55,8 @@ output{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;width:
 </style>
 <div class="bar-top"><div class="ctl">
   <button class="play" id="play" type="button">▶ 합주 재생</button>
-  <label class="tg"><input type="checkbox" id="vn" checked> 바이올린 <input type="range" class="vol" id="vv" min="0" max="200" value="100" aria-label="바이올린 소리 크기"><output id="vvo">100%</output></label>
-  <label class="tg"><input type="checkbox" id="gt" checked> 기타 <input type="range" class="vol" id="gv" min="0" max="200" value="100" aria-label="기타 소리 크기"><output id="gvo">100%</output></label>
+  <label class="tg"><input type="checkbox" id="vn" checked> 바이올린 <input type="range" class="vol" id="vv" min="0" max="200" value="80" aria-label="바이올린 소리 크기"><output id="vvo">80%</output></label>
+  <label class="tg"><input type="checkbox" id="gt" checked> 기타 <input type="range" class="vol" id="gv" min="0" max="200" value="130" aria-label="기타 소리 크기"><output id="gvo">130%</output></label>
   <label class="tg">빠르기 <select id="sp"><option value="40">느리게 ♩=40</option><option value="55">연습 ♩=55</option><option value="66">조금 느리게 ♩=66</option><option value="76" selected>기본 ♩=76</option></select></label>
   <label class="tg">바이올린 소리 <select id="tone"><option value="real">실제 녹음 (부드럽게)</option><option value="plain">떨림 없는 소리</option></select></label>
   <span class="pos" id="pos"></span>
@@ -202,28 +202,27 @@ function loadBank(){
 function hall(){const len=Math.floor(ctx.sampleRate*2.2),b=ctx.createBuffer(2,len,ctx.sampleRate);
   for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}return b}
 function buses(){
-  out=ctx.createGain();out.gain.value=.9;const comp=ctx.createDynamicsCompressor();comp.threshold.value=-10;comp.ratio.value=4;out.connect(comp).connect(ctx.destination);if(!verb)verb=hall();
+  out=ctx.createGain();out.gain.value=.8;const comp=ctx.createDynamicsCompressor();comp.threshold.value=-9;comp.ratio.value=3;comp.knee.value=18;out.connect(comp).connect(ctx.destination);if(!verb)verb=hall();
   const cv=ctx.createConvolver();cv.buffer=verb;const wet=ctx.createGain();wet.gain.value=.32;cv.connect(wet).connect(out);
-  vbus=ctx.createGain();vbus.gain.value=vvol();const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3400;lp.Q.value=.5;
-  const pk=ctx.createBiquadFilter();pk.type='peaking';pk.frequency.value=2600;pk.gain.value=-4;pk.Q.value=1;
-  vbus.connect(lp).connect(pk);pk.connect(out);const vs=ctx.createGain();vs.gain.value=1.1;pk.connect(vs).connect(cv);
-  gbus=ctx.createGain();gbus.gain.value=1.5*gvol();const glp=ctx.createBiquadFilter();glp.type='lowpass';glp.frequency.value=2800;gbus.connect(glp).connect(out);const gs=ctx.createGain();gs.gain.value=.5;glp.connect(gs).connect(cv);
+  vbus=ctx.createGain();vbus.gain.value=vvol();const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2800;lp.Q.value=.55;
+  const pk=ctx.createBiquadFilter();pk.type='peaking';pk.frequency.value=2350;pk.gain.value=-5;pk.Q.value=1;
+  vbus.connect(lp).connect(pk);pk.connect(out);const vs=ctx.createGain();vs.gain.value=1.25;pk.connect(vs).connect(cv);
+  gbus=ctx.createGain();gbus.gain.value=1.5*gvol();const glp=ctx.createBiquadFilter();glp.type='lowpass';glp.frequency.value=4200;glp.Q.value=.55;const body=ctx.createBiquadFilter();body.type='peaking';body.frequency.value=260;body.Q.value=.85;body.gain.value=2.5;gbus.connect(glp).connect(body).connect(out);const gs=ctx.createGain();gs.gain.value=.8;body.connect(gs).connect(cv);
 }
 const vvol=()=>+$('vv').value/100,gvol=()=>+$('gv').value/100;
 function volUI(){$('vvo').textContent=$('vv').value+'%';$('gvo').textContent=$('gv').value+'%';
   if(ctx&&vbus)vbus.gain.setTargetAtTime(vvol(),ctx.currentTime,.05);if(ctx&&gbus)gbus.gain.setTargetAtTime(1.5*gvol(),ctx.currentTime,.05);
-  try{localStorage.setItem('salut-vol',JSON.stringify([$('vv').value,$('gv').value]))}catch(e){}}
-try{const v=JSON.parse(localStorage.getItem('salut-vol')||'null');if(v){$('vv').value=v[0];$('gv').value=v[1]}}catch(e){}
+  try{localStorage.setItem('salut-vol-v2',JSON.stringify([$('vv').value,$('gv').value]))}catch(e){}}
+try{const v=JSON.parse(localStorage.getItem('salut-vol-v2')||'null');if(v){$('vv').value=v[0];$('gv').value=v[1]}}catch(e){}
 $('vv').addEventListener('input',volUI);$('gv').addEventListener('input',volUI);volUI();
 const near=(l,m)=>l.reduce((a,b)=>Math.abs(b.m-m)<Math.abs(a.m-m)?b:a);
 function env(g,t,end,vol,att,rel){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.setValueAtTime(vol,Math.max(t+att,end-rel));g.gain.linearRampToValueAtTime(0,end)}
 function samp(bus,l,t,m,vol,dur,att,rel){const s=near(l,m),src=ctx.createBufferSource(),g=ctx.createGain();
   src.buffer=s.buf;src.playbackRate.value=2**((m-s.m)/12);env(g,t,t+dur,vol,att,rel);src.connect(g).connect(bus);src.start(t);src.stop(t+dur+.02);srcs.push(src)}
 function plain(t,m,dur){const o=ctx.createOscillator(),o2=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain(),g2=ctx.createGain();
-  o.type='sawtooth';o2.type='triangle';o.frequency.value=o2.frequency.value=hz(m);g2.gain.value=.35;f.type='lowpass';f.frequency.value=1500;f.Q.value=.4;
-  env(g,t,t+dur,.16,.12,.18);o.connect(g2).connect(f);o2.connect(f);f.connect(g).connect(vbus);o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05);srcs.push(o,o2)}
-function pluck(t,m,a,dur){const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=hz(m);
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.005);g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(g).connect(gbus);o.start(t);o.stop(t+dur+.05);srcs.push(o)}
+  o.type='sawtooth';o2.type='triangle';o.frequency.value=o2.frequency.value=hz(m);g2.gain.value=.23;f.type='lowpass';f.frequency.value=1250;f.Q.value=.4;
+  env(g,t,t+dur,.16,Math.min(.16,dur*.3),Math.min(.28,dur*.4));o.connect(g2).connect(f);o2.connect(f);f.connect(g).connect(vbus);o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05);srcs.push(o,o2)}
+function pluck(t,m,a,dur){const f=hz(m);[1,.38,.17,.08,.035].forEach((amp,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f*(i+1);const peak=Math.max(.001,a*amp),decay=Math.min(dur,.95/(1+i*.55));g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+.012);g.gain.exponentialRampToValueAtTime(Math.max(.0002,peak*.18),t+Math.max(.025,decay));g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(gbus);o.start(t);o.stop(t+dur+.05);srcs.push(o)})}
 function tick(t,hi){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=hi?1760:1320;
   g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.08);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.1);srcs.push(o)}
 function clearMarks(){[...vEls,...gEls.flat()].forEach(e=>e.classList.remove('now'))}
@@ -242,9 +241,9 @@ async function play(){
   const spb=60/+$('sp').value,t0=ctx.currentTime+.15,start=t0+4*spb,real=$('tone').value==='real'&&bank;
   for(let i=0;i<4;i++)tick(t0+i*spb,i===0);
   if($('vn').checked)notes.forEach((x,i)=>{if(x.tie)return;let d=x.d;for(let j=i+1;j<notes.length&&notes[j].tie;j++)d+=notes[j].d;
-    const t=start+x.t*spb,len=d*spb;real?samp(vbus,bank.v,t,x.m,.75,len+.14,Math.min(.11,len*.3),Math.min(.22,len*.35)):plain(t,x.m,len+.06)});
-  if($('gt').checked)gnotes.forEach(g=>{const t=start+g.t*spb,len=g.end?spb*4.6:spb*(g.d+1.2),vol=g.end?.6:(g.t%4===0?.8:.62);
-    bank?samp(gbus,bank.g,t,g.m,vol,len,.003,.25):pluck(t,g.m,vol*.2,len)});
+    const t=start+x.t*spb,len=d*spb;real?samp(vbus,bank.v,t,x.m,.73,len+.20,Math.min(.16,len*.3),Math.min(.32,len*.45)):plain(t,x.m,len+.12)});
+  if($('gt').checked)gnotes.forEach(g=>{const t=start+g.t*spb,len=g.end?spb*4.8:spb*(g.d+1.45),vol=g.end?.64:([.86,.68,.77,.65][Math.round(g.t)%4]);
+    bank?samp(gbus,bank.g,t,g.m,vol,len,.012,.42):pluck(t,g.m,vol*.24,len)});
   const endT=start+TOTAL*spb+.8;
   const loop=()=>{if(!playing||!ctx)return;const now=ctx.currentTime;clearMarks();
     if(now<start)$('pos').textContent='준비… '+(1+Math.floor(Math.max(0,now-t0)/spb));
